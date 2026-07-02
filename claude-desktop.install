@@ -1,0 +1,14 @@
+post_install() {
+  ln -sf /usr/share/OVMF/x64/OVMF_CODE.4m.fd /usr/share/OVMF/OVMF_CODE_4M.fd
+  ln -sf /usr/share/OVMF/x64/OVMF_CODE.4m.fd /usr/share/OVMF/OVMF_CODE.fd
+  ln -sf /usr/share/OVMF/x64/OVMF_VARS.4m.fd /usr/share/OVMF/OVMF_VARS_4M.fd
+  ln -sf /usr/lib/virtiofsd /usr/bin/virtiofsd
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  rm -f /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd /usr/share/OVMF/OVMF_VARS_4M.fd /usr/bin/virtiofsd
+}
